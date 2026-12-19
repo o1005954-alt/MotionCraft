@@ -1,5 +1,22 @@
 <p align="center"><img src="assets/banner.jpg" alt="MotionCraft: every animation tool you reach for, one click away. Unofficial community toolkit for EffectCraft." width="100%"></p>
 
+<p align="center">
+  <a href="https://github.com/o1005954-alt/MotionCraft/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6&label=release"></a>
+  <a href="https://github.com/o1005954-alt/MotionCraft/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/o1005954-alt/MotionCraft/total?style=flat-square&labelColor=161618&color=3B82F6"></a>
+  <img alt="146 tools and expressions" src="https://img.shields.io/badge/library-146_tools-8B5CF6?style=flat-square&labelColor=161618">
+  <a href="https://github.com/storytold/effectcraft"><img alt="For EffectCraft" src="https://img.shields.io/badge/for-EffectCraft-8B5CF6?style=flat-square&labelColor=161618"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6"></a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#installation">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/o1005954-alt/MotionCraft/issues/new/choose">Report a bug</a>
+</p>
+
 # MotionCraft
 
 **An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
@@ -111,7 +128,7 @@ No other files, images or build steps are needed.
 
 ## Contributing
 
-Bug reports and ideas are welcome. When reporting a problem, please include:
+Bug reports and ideas are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). When reporting a problem, please include:
 - your EffectCraft version and operating system
 - the tool or library item you used
 - the message shown in the status bar

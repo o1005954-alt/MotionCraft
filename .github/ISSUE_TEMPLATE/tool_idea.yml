@@ -1,0 +1,26 @@
+name: Tool idea
+description: Suggest a new tool or expression for MotionCraft
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: Bounce Scale
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Library category
+      options: [Motion, Rot/Scale, Time, Link, Color, Text, Utility, Align, Arrange, Layers, Keys, Not sure]
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When would you use it?

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: EffectCraft itself
+    url: https://github.com/storytold/effectcraft/issues
+    about: Problems with EffectCraft (not MotionCraft) go to the EffectCraft project.
