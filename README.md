@@ -1,4 +1,4 @@
-<img width="1280" height="640" alt="Gemini_Generated_Image_8bdffdd5a5fcf069" src="https://github.com/user-attachments/assets/051f51df-04fc-4e47-9730-ffb207ee1b14" />
+<p align="center"><img src="assets/banner.jpg" alt="MotionCraft: every animation tool you reach for, one click away. Unofficial community toolkit for EffectCraft." width="100%"></p>
 
 # MotionCraft
 
