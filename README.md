@@ -1,11 +1,10 @@
 <img width="1280" height="640" alt="Gemini_Generated_Image_8bdffdd5a5fcf069" src="https://github.com/user-attachments/assets/051f51df-04fc-4e47-9730-ffb207ee1b14" />
 
-
 # MotionCraft
 
-**An animation toolkit panel for [EffectCraft](https://effectcraft.org/).**
+**An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
 
-MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a library of 88 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
+MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a searchable library of 146 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
 
 ---
 
@@ -16,7 +15,7 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - **Ease Out** and **Ease In** sliders (0 to 100%)
 - Six one-click presets: **Linear, Ease, Ease In, Ease Out, Expo, Overshoot**
 - **Read** loads the easing of the selected keyframes back into the curve
-- Optional auto-apply when you release a slider or handle
+- Applies automatically when you release a slider or handle
 
 ### Anchor Point
 - 3×3 grid: move the anchor to any corner, edge or center of the layer
@@ -43,32 +42,40 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - **Loop**: loops keyframes as a repeating cycle (Shift: back and forth)
 - **Wiggle**: random wiggle with Freq and Amount sliders
 
-### Library (88 items)
-Ten categories, switched with tabs:
+### Library (146 items)
+Eleven categories plus **Favorites** and **Recent**, switched with tabs:
 
 | Category | Count | Examples |
 |---|---|---|
-| Motion | 12 | Smooth Wiggle, Seamless Wiggle, Impact Shake, Orbit, Hover, Figure Eight |
-| Rot/Scale | 10 | Sway, Pendulum, Spin, Pulse, Heartbeat, Elastic Pop In, Squash & Stretch |
-| Time | 12 | Loop In, Continue Motion, Delay, Cascade by Index, Speed, Reverse Time |
-| Link | 9 | Look at Center, Auto Orient, Follow Layer Above, Snap to Grid, Keep in Frame |
-| Color | 8 | Blink, Auto Fade, Flicker, Breathe, Hue Cycle, Random Color |
-| Text | 9 | Number Counter, Countdown, Typewriter, Decode, Word by Word |
+| Motion | 16 | Smooth Wiggle, Seamless Wiggle, Gravity Bounce, Orbit, Noise Drift, Slide In |
+| Rot/Scale | 13 | Sway, Pendulum, Spin, Heartbeat, Elastic Pop In, Jelly, Wind Sway, Spin In |
+| Time | 15 | Loop In, Ping-Pong Loop, Delay, Cascade by Index, Stutter, Loop Range |
+| Link | 12 | Look at Center, Auto Orient, Follow / Orbit / Lag Behind Layer Above |
+| Color | 11 | Blink, Auto Fade, Flicker, Beat Flash, Opacity by Speed, Hue Cycle |
+| Text | 13 | Number Counter, Countdown, Typewriter, Decode, Clock, Title Case |
 | Utility | 8 | Smooth, Clamp Value, Multiply, Round Values, Random Offset |
 | Align | 8 tools | Align Left/Center/Right/Top/Middle/Bottom, Fit to Comp, Fill Comp |
-| Layers | 7 tools | Sequence, Shuffle, Rename, Split at Playhead, Adjustment Layer, Scatter |
-| Keys | 5 tools | Bake Expressions, Clear Expressions, Expressions On/Off, Keys to Playhead, Hold Keys |
+| Arrange | 12 tools | Grid, Circle, Spiral, Wave, Line Up, Stack, Match Size, Random Rotation |
+| Layers | 20 tools | Sequence, Parent Chain, Reverse Layer Order, Cut at Playhead, Duplicate with Offset |
+| Keys | 18 tools | Ease All Keys, Nudge, Stretch/Compress, Snap to Frames, Clean Keys, Bake Expressions |
 
+**Finding things**
+- **Find** box: searches names and descriptions across every category
+- **Star** any row to add it to **Favorites**
+- **Recent** shows the last 8 items you used
+- The **Quick bar** at the top of the panel holds up to 6 favorites and recent items, so they're one click away
+
+**Using items**
 - **fx** items add an expression. Their settings appear as named sliders in Effect Controls. Click again to remove it along with its sliders.
 - **run** items are one-off actions that can be undone.
 - MotionCraft never overwrites an expression you wrote yourself.
 
 ### Interface
 - Docks in an EffectCraft panel or opens as a floating window
-- Fills the space it's given and adapts to resizing
-- Smooth scrolling, sliding sections and a collapsible settings panel
+- Fills the space it's given, scrolls with the mouse wheel, and has collapsible sections
+- Built to stay light: EffectCraft redraws script panels after every event, so MotionCraft keeps each redraw small
 - Every action is a single undo step named `MotionCraft: <action>`
-- Settings are remembered between sessions where EffectCraft supports it
+- Favorites, recent items and your last Library tab are remembered between sessions
 
 ---
 
@@ -86,19 +93,9 @@ No other files, images or build steps are needed.
 
 1. Select some keyframes and click an easing preset.
 2. Select a layer and click a node in the anchor grid.
-3. Open **Library → Motion**, select a layer and click **Smooth Wiggle**. Adjust it with the sliders in Effect Controls.
-4. Watch the status bar at the bottom for feedback.
-
----
-
-## Settings
-
-Click the gear icon in the header:
-
-- **Auto-apply easing on release**
-- **Stagger bottom to top**
-- **Focus uses shy only (no solo)**
-- **Smooth animations**: turn off if animations stutter on your machine
+3. Type "wiggle" in the Library's **Find** box, select a layer and click **Smooth Wiggle**. Adjust it with the sliders in Effect Controls.
+4. Click the star on tools you like, and they'll appear in the Quick bar at the top.
+5. Watch the status bar at the bottom for feedback.
 
 ---
 
@@ -106,7 +103,8 @@ Click the gear icon in the header:
 
 - The **Overshoot** preset only overshoots on single-value properties or Position with separate dimensions. On combined Position it changes speed only.
 - Anchor compensation for 3D layers rotated on several axes at once assumes a fixed rotation order. 2D layers are exact.
-- Animations depend on EffectCraft redrawing the panel mid-action. If it doesn't, panels snap open and closed instead.
+- EffectCraft adds a thin sideways scrollbar when a script panel scrolls vertically. Collapsing sections you don't use avoids scrolling altogether.
+- Shift+Click options (anchor only, ±5 frames, align to selection, and so on) read Shift from the click itself, so they work in EffectCraft.
 - **Hue Cycle** and **Random Color** need a color property selected, such as a Fill effect's color.
 
 ---
