@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/o1005954-alt/MotionCraft/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6&label=release"></a>
   <a href="https://github.com/o1005954-alt/MotionCraft/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/o1005954-alt/MotionCraft/total?style=flat-square&labelColor=161618&color=3B82F6"></a>
-  <img alt="146 tools and expressions" src="https://img.shields.io/badge/library-146_tools-8B5CF6?style=flat-square&labelColor=161618">
+  <img alt="147 tools and expressions" src="https://img.shields.io/badge/library-147_tools-8B5CF6?style=flat-square&labelColor=161618">
   <a href="https://github.com/storytold/effectcraft"><img alt="For EffectCraft" src="https://img.shields.io/badge/for-EffectCraft-8B5CF6?style=flat-square&labelColor=161618"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6"></a>
 </p>
@@ -21,7 +21,7 @@
 
 **An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
 
-MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a searchable library of 146 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
+MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a searchable library of 147 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
 
 ---
 
@@ -32,6 +32,7 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - **Ease Out** and **Ease In** sliders (0 to 100%)
 - Six one-click presets: **Linear, Ease, Ease In, Ease Out, Expo, Overshoot**
 - **Read** loads the easing of the selected keyframes back into the curve
+- **Save** your own curves as custom presets (up to 6); Shift+Click one to delete it
 - Applies automatically when you release a slider or handle
 
 ### Anchor Point
@@ -59,8 +60,8 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - **Loop**: loops keyframes as a repeating cycle (Shift: back and forth)
 - **Wiggle**: random wiggle with Freq and Amount sliders
 
-### Library (146 items)
-Eleven categories plus **Favorites** and **Recent**, switched with tabs:
+### Library (147 items)
+Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tabs:
 
 | Category | Count | Examples |
 |---|---|---|
@@ -74,13 +75,15 @@ Eleven categories plus **Favorites** and **Recent**, switched with tabs:
 | Align | 8 tools | Align Left/Center/Right/Top/Middle/Bottom, Fit to Comp, Fill Comp |
 | Arrange | 12 tools | Grid, Circle, Spiral, Wave, Line Up, Stack, Match Size, Random Rotation |
 | Layers | 20 tools | Sequence, Parent Chain, Reverse Layer Order, Cut at Playhead, Duplicate with Offset |
-| Keys | 18 tools | Ease All Keys, Nudge, Stretch/Compress, Snap to Frames, Clean Keys, Bake Expressions |
+| Keys | 19 tools | Ease All Keys, Nudge, Stretch/Compress, Snap to Frames, Clean Keys, Bake Expressions |
 
 **Finding things**
 - **Find** box: searches names and descriptions across every category
 - **Star** any row to add it to **Favorites**
 - **Recent** shows the last 8 items you used
 - The **Quick bar** at the top of the panel holds up to 6 favorites and recent items, so they're one click away
+- **Mine** keeps expressions you save from your own layers: select properties with expressions and click **Save Selected Expressions**, then apply them anywhere (Shift+Click one to delete it)
+- The **Repeat** button in the header runs the last tool you used again
 
 **Using items**
 - **fx** items add an expression. Their settings appear as named sliders in Effect Controls. Click again to remove it along with its sliders.

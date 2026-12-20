@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- *  MotionCraft 4.2 - Animation toolkit panel for EffectCraft
+ *  MotionCraft 4.3 - Animation toolkit panel for EffectCraft
  *  https://github.com/storytold/effectcraft
  * =============================================================================
  *
@@ -48,7 +48,7 @@
     var EC_HOST = false;
     try { EC_HOST = (typeof __uiSnapshot === "function"); } catch (eHost) {}
     var SHIFT = false; // Shift state of the click being handled (read from the click event)
-    var VERSION = "4.2";
+    var VERSION = "4.3";
     var SETTINGS_SECTION = "MotionCraft_EffectCraft";
     var EXCITE_TAG = "// MotionCraft Excite";
     var OVERSHOOT_K = 3; // outgoing speed multiplier for the Overshoot preset
@@ -1968,6 +1968,30 @@
     // =========================================================================
     //  Library v5 tools
     // =========================================================================
+    function doCheckExpr() {
+        var comp = needComp(); if (!comp) { return; }
+        var layers = selLayers(comp), i, bad = [], checked = 0;
+        if (!layers.length) { for (i = 1; i <= comp.numLayers; i++) { layers.push(comp.layer(i)); } }
+        for (i = 0; i < layers.length; i++) {
+            var L = layers[i], hit = false;
+            walkProps(L, function (p) {
+                try {
+                    if (p.canSetExpression && p.expression !== "" && p.expressionEnabled) {
+                        checked++;
+                        if (p.expressionError && p.expressionError !== "") {
+                            bad.push(L.name + " > " + p.name);
+                            hit = true;
+                        }
+                    }
+                } catch (e) {}
+            });
+            trySet(L, "selected", hit);
+        }
+        if (!checked) { status("No active expressions to check", "info"); return; }
+        if (!bad.length) { status("All " + plural(checked, "expression", "expressions") + " OK", "ok"); return; }
+        status(plural(bad.length, "broken expression", "broken expressions") + " (layers selected): " + bad.slice(0, 3).join(", ") + (bad.length > 3 ? "..." : ""), "err");
+    }
+
     function doSnapKeys() {
         var comp = needComp(); if (!comp) { return; }
         var fd = comp.frameDuration;
@@ -2489,6 +2513,9 @@
     E("text", "Title Case", "Capitalizes Every Word", TX, 0, [],
         [TXT, "s.toLowerCase().replace(/(^|\\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });"]);
 
+    // ---- v6 additions
+    T("keys", "Check Expressions", "Finds expressions with errors and selects their layers", doCheckExpr);
+
     // ---- v5 additions: tools (12)
     T("keys", "Snap Keys to Frames", "Moves selected keys onto whole frames", doSnapKeys);
     T("keys", "Randomize Key Timing", "Shifts each selected key by up to 2 frames (Shift: 5)", doJitterKeys);
@@ -2504,7 +2531,7 @@
     T("arrange", "Jitter Positions", "Nudges layers randomly by up to 20px (Shift: 80px)", doJitterPositions);
 
     var LIB_CATS = [
-        { id: "fav", label: "Favorites" }, { id: "recent", label: "Recent" },
+        { id: "fav", label: "Favorites" }, { id: "recent", label: "Recent" }, { id: "mine", label: "Mine" },
         { id: "motion", label: "Motion" }, { id: "rotscale", label: "Rot/Scale" }, { id: "time", label: "Time" },
         { id: "link", label: "Link" }, { id: "color", label: "Color" }, { id: "text", label: "Text" },
         { id: "utility", label: "Utility" }, { id: "align", label: "Align" }, { id: "arrange", label: "Arrange" },
@@ -2533,7 +2560,49 @@
         if (RECENT.length > 8) { RECENT.length = 8; }
         saveSetting("recent", RECENT.join("|"));
     }
-    function itemByName(name) { for (var i = 0; i < LIB.length; i++) { if (LIB[i].name === name) { return LIB[i]; } } return null; }
+    // My Expressions: expressions saved from your own layers, stored as
+    // escape(name)~escape(body) entries so any text survives the settings file.
+    function loadMine() {
+        var out = [], parts = loadList("myExprs");
+        for (var i = 0; i < parts.length; i++) {
+            var f = parts[i].split("~");
+            if (f.length < 2) { continue; }
+            out.push({ kind: "expr", cat: "mine", name: unescape(f[0]), desc: "Your saved expression (Shift+Click to delete)", props: [], keys: 0, sliders: [], raw: unescape(f[1]) });
+        }
+        return out;
+    }
+    var MINE = loadMine();
+    function saveMine() {
+        var parts = [];
+        for (var i = 0; i < MINE.length; i++) { parts.push(escape(MINE[i].name) + "~" + escape(MINE[i].raw)); }
+        saveSetting("myExprs", parts.join("|"));
+    }
+    function doSaveExpressions() {
+        var comp = needComp(); if (!comp) { return; }
+        var sp = comp.selectedProperties, n = 0, skipped = 0;
+        for (var i = 0; i < sp.length; i++) {
+            var p = sp[i], body = "";
+            try { if (!isLeaf(p) || !p.canSetExpression) { continue; } body = p.expression; } catch (e) { continue; }
+            // keep the user's code, without MotionCraft's own tag lines
+            body = body.replace(/^\/\/ MotionCraft[^\n]*\n?/gm, "");
+            if (!body || /^\s*$/.test(body)) { skipped++; continue; }
+            var base = layerOfProp(p).name + " - " + p.name, name = base, k = 2;
+            while (itemByName(name)) { name = base + " " + (k++); }
+            MINE.push({ kind: "expr", cat: "mine", name: name, desc: "Your saved expression (Shift+Click to delete)", props: [], keys: 0, sliders: [], raw: body });
+            n++;
+        }
+        if (!n) { status(skipped ? "The selected properties have no expressions" : "Select properties that have expressions", "warn"); return; }
+        saveMine();
+        bindLibRows();
+        status("Saved " + plural(n, "expression", "expressions") + " to Mine", "ok");
+    }
+    var SAVE_ITEM = { kind: "tool", cat: "mine", name: "Save Selected Expressions", desc: "Saves expressions from the selected properties to Mine", run: doSaveExpressions };
+    function allItems() { return LIB.concat(MINE, [SAVE_ITEM]); }
+    function itemByName(name) {
+        var all = allItems();
+        for (var i = 0; i < all.length; i++) { if (all[i].name === name) { return all[i]; } }
+        return null;
+    }
     function itemsFromNames(names) {
         var out = [];
         for (var i = 0; i < names.length; i++) { var it = itemByName(names[i]); if (it) { out.push(it); } }
@@ -2542,6 +2611,7 @@
     function libItems(cat) {
         if (cat === "fav") { return itemsFromNames(FAVS); }
         if (cat === "recent") { return itemsFromNames(RECENT); }
+        if (cat === "mine") { return [SAVE_ITEM].concat(MINE); }
         var out = [];
         for (var i = 0; i < LIB.length; i++) { if (LIB[i].cat === cat) { out.push(LIB[i]); } }
         return out;
@@ -2550,20 +2620,30 @@
         q = String(q).toLowerCase().replace(/^\s+|\s+$/g, "");
         var out = [];
         if (!q) { return out; }
-        for (var i = 0; i < LIB.length; i++) {
-            var it = LIB[i];
+        var all = allItems();
+        for (var i = 0; i < all.length; i++) {
+            var it = all[i];
             if ((it.name + " " + it.desc + " " + it.cat).toLowerCase().indexOf(q) >= 0) { out.push(it); }
         }
         return out;
     }
     function libTag(item) { return "// MotionCraft Library: " + item.name; }
     function libExpression(item) {
+        if (item.raw !== undefined) { return libTag(item) + "\n" + item.raw; }
         var body = item.lines.join("\n").replace(/\$\(([^)]+)\)/g, function (m, label) {
             return "effect(\"" + item.name + " - " + label + "\")(1).value";
         });
         return libTag(item) + " (EffectCraft)\n" + body;
     }
     function runLibItem(item) {
+        if (item.cat === "mine" && item.raw !== undefined && shiftDown()) {
+            for (var m = 0; m < MINE.length; m++) { if (MINE[m] === item) { MINE.splice(m, 1); break; } }
+            saveMine();
+            bindLibRows();
+            status("Deleted \"" + item.name + "\" from Mine", "ok");
+            return;
+        }
+        remember(item.name, function () { runLibItem(item); });
         noteRecent(item);
         try { refreshQuick(); } catch (eQ) {}
         if (item.kind === "tool") { item.run(); return; }
@@ -2572,7 +2652,7 @@
         if (!targets.length && item.props.length) { targets = transformTargets(selLayers(comp), item.keys, item.props); }
         if (!targets.length) {
             var what = item.props.length ? ("layers (uses " + item.props[0].replace("sourceText", "Source Text") + ")") : "a property";
-            status("Select " + what + (item.keys > 1 ? " with 2+ keyframes" : "") + " for " + item.name, "warn");
+            status("Select " + (item.raw !== undefined ? "the properties to apply it to" : what + (item.keys > 1 ? " with 2+ keyframes" : "")) + " for " + item.name, "warn");
             return;
         }
         var tag = libTag(item), defs = [];
@@ -2668,12 +2748,28 @@
         txtC(g, "v" + VERSION, C.muted, vx + vw / 2, h / 2, F.tiny);
         faceAt(g, w - 26, 0, 26, 26, "tool", false);
         drawIcon(g, "undo", w - 13, 13, C.muted);
+        faceAt(g, w - 58, 0, 26, 26, "tool", !!LAST);
+        drawIcon(g, "loop", w - 45, 13, LAST ? C.text : C.faint);
+        if (LAST) {
+            var lbl = LAST.label, maxW = w - (vx + vw) - 74;
+            if (measure(g, lbl, F.small)[0] > maxW) {
+                while (lbl.length > 3 && measure(g, lbl + "..", F.small)[0] > maxW) { lbl = lbl.substr(0, lbl.length - 1); }
+                lbl += "..";
+            }
+            if (maxW > 30) { txt(g, lbl, C.muted, w - 64 - measure(g, lbl, F.small)[0], h / 2 - 6, F.small); }
+        }
     });
     var undoBtn = header, gearBtn = header;
+    // The last tool used, so the header's Repeat button can run it again.
+    var LAST = null;
+    function remember(label, fn) { LAST = { label: label, fn: fn }; repaint(header); }
     header.__action = function (e) {
         if (!e) { return; }
         var w = header.size[0], x = e.clientX;
         if (x >= w - 26) { doUndo(); }
+        else if (x >= w - 58 && x <= w - 32) {
+            if (LAST) { LAST.fn(); } else { status("Nothing to repeat yet: use any tool first", "info"); }
+        }
     };
 
     // ----- Settings (collapsible) -------------------------------------------
@@ -3250,11 +3346,43 @@
         if (P.mode === "overshoot") { return [P.out / 100, OVERSHOOT_K * P.out / 100, 1 - P.inn / 100, 1]; }
         return [Math.max(0.001, P.out / 100), 0, 1 - Math.max(0.001, P.inn / 100), 1];
     }
+    // Custom presets: saved curves, stored as "out,in,mode" entries.
+    var CUSTOM_MAX = 6;
+    function loadCustom() {
+        var out = [], parts = loadList("customEases");
+        for (var i = 0; i < parts.length && out.length < CUSTOM_MAX; i++) {
+            var f = parts[i].split(",");
+            var mode = (f[2] === "linear" || f[2] === "overshoot") ? f[2] : "bezier";
+            out.push({ id: "custom" + out.length, short: "My " + (out.length + 1), name: "Your preset", mode: mode, out: num(f[0], 33), inn: num(f[1], 33) });
+        }
+        return out;
+    }
+    var CUSTOM = loadCustom();
+    function saveCustom() {
+        var parts = [];
+        for (var i = 0; i < CUSTOM.length; i++) { parts.push(Math.round(CUSTOM[i].out) + "," + Math.round(CUSTOM[i].inn) + "," + CUSTOM[i].mode); }
+        saveSetting("customEases", parts.join("|"));
+        CUSTOM = loadCustom();
+    }
+    function presetAt(i) {
+        if (i < PRESETS.length) { return PRESETS[i]; }
+        if (i < PRESETS.length + CUSTOM.length) { return CUSTOM[i - PRESETS.length]; }
+        return null; // the "+ Save" cell
+    }
     UI.presets = mkGrid(secEase, {
         cols: 6, rowH: 46, gap: 5,
-        count: function () { return PRESETS.length; },
+        count: function () { return PRESETS.length + CUSTOM.length + (CUSTOM.length < CUSTOM_MAX ? 1 : 0); },
         drawCell: function (g, x, y, w, h, i) {
-            var P = PRESETS[i], active = (S.preset === P.id);
+            var P = presetAt(i);
+            if (!P) {
+                fillRR(g, x, y, w, h, 8, C.cardDown);
+                strokeRR(g, x, y, w, h, 8, C.border, 1);
+                poly(g, [[x + w / 2 - 6, y + 16], [x + w / 2 + 6, y + 16]], C.muted, 1.75);
+                poly(g, [[x + w / 2, y + 10], [x + w / 2, y + 22]], C.muted, 1.75);
+                txtC(g, "Save", C.muted, x + w / 2, y + h - 10, F.small);
+                return;
+            }
+            var active = (S.preset === P.id);
             faceAt(g, x, y, w, h, "tool", active);
             var cp = presetCurve(P);
             var ymax = (P.mode === "overshoot") ? 1.3 : 1;
@@ -3267,7 +3395,23 @@
             txtC(g, P.short, active ? C.text : C.muted, x + w / 2, y + h - 10, F.small);
         },
         onPick: function (i) {
-            var P = PRESETS[i];
+            var P = presetAt(i);
+            if (!P) {
+                CUSTOM.push({ id: "", short: "", name: "", mode: S.mode, out: S.easeOut, inn: S.easeIn });
+                saveCustom();
+                S.preset = "custom" + (CUSTOM.length - 1);
+                UI.presets.__refit(); repaint(UI.presets); relayout();
+                status("Saved your curve as My " + CUSTOM.length + " (Shift+Click a saved preset to delete it)", "ok");
+                return;
+            }
+            if (i >= PRESETS.length && shiftDown()) {
+                CUSTOM.splice(i - PRESETS.length, 1);
+                saveCustom();
+                S.preset = null;
+                UI.presets.__refit(); repaint(UI.presets); relayout();
+                status("Deleted that preset", "ok");
+                return;
+            }
             S.mode = P.mode; S.easeOut = P.out; S.easeIn = P.inn; S.preset = P.id;
             saveEaseState();
             repaintEase();
@@ -3360,7 +3504,7 @@
             drawIcon(g, t.icon, x + w / 2, y + 17, active ? C.text : C.muted);
             txtC(g, t.label, active ? C.text : C.muted, x + w / 2, y + h - 11, F.small);
         },
-        onPick: function (i) { TOOLS[i].fn(); }
+        onPick: function (i) { var t = TOOLS[i]; remember(t.label, t.fn); t.fn(); }
     });
 
     // ---- Stagger options (one canvas): label  [-]  2f  [+]  order ----
@@ -3413,7 +3557,8 @@
     al(exBar, "fill", "top");
     exBar.__action = function (e) {
         if (!e) { return; }
-        if (e.clientX >= exBar.size[0] - 70) { doRemoveExcite(); } else if (e.clientX <= exBar.size[0] - 76) { doExcite(); }
+        if (e.clientX >= exBar.size[0] - 70) { remember("Remove Excite", doRemoveExcite); doRemoveExcite(); }
+        else if (e.clientX <= exBar.size[0] - 76) { remember("Excite", doExcite); doExcite(); }
     };
     var EXPRS = [{ icon: "loop", label: "Loop", fn: doLoop }, { icon: "wiggle", label: "Wiggle", fn: doWiggle }];
     mkGrid(secExcite, {
@@ -3425,7 +3570,7 @@
             drawIcon(g, EXPRS[i].icon, x + w / 2 - total / 2 + 8, y + h / 2, C.muted);
             txt(g, EXPRS[i].label, C.text, x + w / 2 - total / 2 + 22, y + h / 2 - m[1] / 2, F.label);
         },
-        onPick: function (i) { EXPRS[i].fn(); }
+        onPick: function (i) { var t = EXPRS[i]; remember(t.label, t.fn); t.fn(); }
     });
 
     // ---- Library: tabs (one canvas) + list (one canvas) ----

@@ -2,6 +2,12 @@
 
 All notable changes to MotionCraft. Downloads are on the [Releases](https://github.com/o1005954-alt/MotionCraft/releases) page.
 
+## v4.3
+- **Custom ease presets:** save the current curve with the new **Save** cell; Shift+Click a saved preset to delete it
+- **Mine** Library tab: save expressions from your own layers and apply them anywhere
+- **Repeat** button in the header runs the last tool again
+- **Check Expressions** (Keys): finds expressions with errors and selects their layers
+
 ## v4.2
 - **Search box** across all Library items
 - **Favorites** (star any row) and a **Recent** tab with the last 8 items you used
