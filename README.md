@@ -25,6 +25,8 @@
   <img src="assets/feature-library.svg" alt="Library: 147 searchable tools and expressions" width="32%">
 </p>
 
+<p align="center"><img src="assets/how-it-works.svg" alt="How it works: 1 select layers or keyframes, 2 click a tool or expression, 3 fine-tune with sliders" width="100%"></p>
+
 # MotionCraft
 
 **An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
@@ -41,6 +43,8 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - Six one-click presets: **Linear, Ease, Ease In, Ease Out, Expo, Overshoot**
 - **Read** loads the easing of the selected keyframes back into the curve
 - **Save** your own curves as custom presets (up to 6); Shift+Click one to delete it
+
+<p align="center"><img src="assets/demo-easing.svg" alt="Animated demo: the same move with Linear, Ease and Overshoot timing" width="100%"></p>
 - Applies automatically when you release a slider or handle
 
 ### Anchor Point
@@ -69,6 +73,9 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 - **Wiggle**: random wiggle with Freq and Amount sliders
 
 ### Library (147 items)
+
+<p align="center"><img src="assets/categories.svg" alt="Library categories with item counts" width="100%"></p>
+
 Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tabs:
 
 | Category | Count | Examples |
@@ -373,6 +380,44 @@ No other files, images or build steps are needed.
 - **Hue Cycle** and **Random Color** need a color property selected, such as a Fill effect's color.
 
 ---
+
+## FAQ
+
+<details>
+<summary><b>Is MotionCraft made by the EffectCraft team?</b></summary>
+
+No. MotionCraft is an independent, unofficial community toolkit. For problems with EffectCraft itself, use the [EffectCraft project](https://github.com/storytold/effectcraft/issues).
+</details>
+
+<details>
+<summary><b>Does it cost anything?</b></summary>
+
+No. MotionCraft is free and open source under the [MIT license](LICENSE).
+</details>
+
+<details>
+<summary><b>Will it change my project in ways I can't undo?</b></summary>
+
+Every action is a single undo step named `MotionCraft: <action>`, so one **Undo** reverses it. Expressions you wrote yourself are never overwritten.
+</details>
+
+<details>
+<summary><b>How do I remove an expression MotionCraft added?</b></summary>
+
+Click the same Library item again on the same properties: it removes the expression along with its sliders. **Clear Expressions** (Keys) removes all expressions from the selection.
+</details>
+
+<details>
+<summary><b>Why is there a thin sideways scrollbar?</b></summary>
+
+EffectCraft adds it when a script panel scrolls vertically. Collapsing sections you don't use avoids scrolling altogether.
+</details>
+
+<details>
+<summary><b>Can I use my own expressions?</b></summary>
+
+Yes. Select properties that have expressions and click **Library → Mine → Save Selected Expressions**. They stay in the Library for every project.
+</details>
 
 ## Contributing
 

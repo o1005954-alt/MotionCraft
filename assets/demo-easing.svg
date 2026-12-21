@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Animated demo: the same move with Linear, Ease and Overshoot timing">
+  <style>
+    .ball { animation: move 2.4s infinite alternate; }
+    .lin  { animation-timing-function: linear; }
+    .ease { animation-timing-function: cubic-bezier(0.33, 0, 0.61, 1); }
+    .over { animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes move { 0%, 8% { transform: translateX(0); } 92%, 100% { transform: translateX(560px); } }
+    @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
+  </style>
+  <rect x="1" y="1" width="898" height="248" rx="22" fill="#161618" stroke="#323238"/>
+  <text x="30" y="42" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F4F4F5">Same move, different feel</text>
+  <text x="30" y="64" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#A1A1AA">One click on a preset changes how motion starts and stops</text>
+  <g font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#A1A1AA">
+    <text x="30" y="113">Linear</text><text x="30" y="163">Ease</text><text x="30" y="213">Overshoot</text>
+  </g>
+  <g stroke="#2B2B31" stroke-width="2" stroke-linecap="round">
+    <line x1="160" y1="108" x2="740" y2="108"/><line x1="160" y1="158" x2="740" y2="158"/><line x1="160" y1="208" x2="740" y2="208"/>
+  </g>
+  <g fill="#4A4A53"><circle cx="730" cy="108" r="3"/><circle cx="730" cy="158" r="3"/><circle cx="730" cy="208" r="3"/></g>
+  <circle class="ball lin"  cx="170" cy="108" r="12" fill="#A1A1AA"/>
+  <circle class="ball ease" cx="170" cy="158" r="12" fill="#3B82F6"/>
+  <circle class="ball over" cx="170" cy="208" r="12" fill="#8B5CF6"/>
+  <g transform="translate(776,92)" fill="none" stroke-width="2.5" stroke-linecap="round">
+    <rect x="-8" y="-12" width="110" height="140" rx="14" fill="#222226" stroke="none"/>
+    <path d="M6 30 L 88 0" stroke="#A1A1AA"/>
+    <path d="M6 80 C 36 80, 58 50, 88 50" stroke="#3B82F6"/>
+    <path d="M6 120 C 20 84, 50 92, 88 100" stroke="#8B5CF6"/>
+  </g>
+</svg>

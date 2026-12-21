@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Library categories: Motion 16, Rot/Scale 13, Time 15, Link 12, Color 11, Text 13, Utility 8, Align 8, Arrange 12, Layers 20, Keys 19">
+  <rect x="1" y="1" width="898" height="298" rx="22" fill="#161618" stroke="#323238"/>
+  <text x="30" y="42" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F4F4F5">11 categories, 147 items</text>
+  <g transform="translate(30,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 4 C -8 -12, -2 -12, 2 0 S 10 12, 14 -4" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Motion</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">16</text>
+  </g>
+  <g transform="translate(172,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 8 A 12 12 0 1 1 10 8" stroke="#8B5CF6"/><path d="M6 4 L10 8 L14 3" stroke="#8B5CF6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Rot/Scale</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">13</text>
+  </g>
+  <g transform="translate(314,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle r="12" stroke="#3B82F6"/><path d="M0 -6 V0 L5 4" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Time</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">15</text>
+  </g>
+  <g transform="translate(456,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-5" width="14" height="10" rx="5" stroke="#8B5CF6"/><rect x="0" y="-5" width="14" height="10" rx="5" stroke="#8B5CF6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Link</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">12</text>
+  </g>
+  <g transform="translate(598,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -13 C 7 -4, 10 0, 10 4 A 10 10 0 0 1 -10 4 C -10 0, -7 -4, 0 -13 Z" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Color</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">11</text>
+  </g>
+  <g transform="translate(740,64)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 -10 H10 M0 -10 V12" stroke="#8B5CF6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Text</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">13</text>
+  </g>
+  <g transform="translate(30,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -6 H12 M-12 6 H12" stroke="#3B82F6"/><circle cx="-4" cy="-6" r="3" fill="#161618" stroke="#3B82F6"/><circle cx="5" cy="6" r="3" fill="#161618" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Utility</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">8</text>
+  </g>
+  <g transform="translate(172,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -12 V12" stroke="#8B5CF6"/><rect x="-8" y="-9" width="18" height="6" rx="2" stroke="#8B5CF6"/><rect x="-8" y="3" width="11" height="6" rx="2" stroke="#8B5CF6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Align</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">8</text>
+  </g>
+  <g transform="translate(314,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-12" width="9" height="9" rx="2" stroke="#3B82F6"/><rect x="3" y="-12" width="9" height="9" rx="2" stroke="#3B82F6"/><rect x="-12" y="3" width="9" height="9" rx="2" stroke="#3B82F6"/><rect x="3" y="3" width="9" height="9" rx="2" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Arrange</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">12</text>
+  </g>
+  <g transform="translate(456,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -12 L13 -5 L0 2 L-13 -5 Z" stroke="#8B5CF6"/><path d="M-13 2 L0 9 L13 2" stroke="#8B5CF6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Layers</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">20</text>
+  </g>
+  <g transform="translate(598,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="130" height="100" rx="16" fill="#222226"/>
+    <g transform="translate(30,34)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 0 L0 -8 L6 0 L0 8 Z" stroke="#3B82F6"/><path d="M-14 0 H-8 M8 0 H14" stroke="#3B82F6"/></g>
+    <text x="16" y="76" font-size="14" font-weight="700" fill="#F4F4F5">Keys</text>
+    <text x="114" y="40" font-size="20" font-weight="800" fill="#4A4A53" text-anchor="end">19</text>
+  </g>
+  <g transform="translate(740,176)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif"><rect width="130" height="100" rx="16" fill="#1E3A66" stroke="#3B82F6"/><text x="65" y="46" font-size="14" font-weight="700" fill="#F4F4F5" text-anchor="middle">+ Favorites</text><text x="65" y="66" font-size="12" fill="#A1A1AA" text-anchor="middle">Recent · Mine</text></g>
+</svg>

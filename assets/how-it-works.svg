@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" role="img" aria-label="How it works: 1 select layers or keyframes, 2 click a tool, 3 fine-tune with sliders">
+  <rect x="1" y="1" width="898" height="168" rx="22" fill="#161618" stroke="#323238"/>
+  <g font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <g transform="translate(30,30)">
+      <circle cx="22" cy="22" r="22" fill="#3B82F6"/><text x="22" y="29" font-size="20" font-weight="800" fill="#F4F4F5" text-anchor="middle">1</text>
+      <text x="58" y="18" font-size="16" font-weight="700" fill="#F4F4F5">Select</text>
+      <text x="58" y="38" font-size="12.5" fill="#A1A1AA">layers or keyframes</text>
+      <g transform="translate(58,58)"><rect width="190" height="20" rx="6" fill="#1E3A66"/><rect y="26" width="190" height="20" rx="6" fill="#222226"/><rect x="8" y="6" width="8" height="8" rx="2" fill="#3B82F6"/><rect x="8" y="32" width="8" height="8" rx="2" fill="#4A4A53"/></g>
+    </g>
+    <path d="M300 84 H330 M322 76 L330 84 L322 92" stroke="#4A4A53" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(345,30)">
+      <circle cx="22" cy="22" r="22" fill="#8B5CF6"/><text x="22" y="29" font-size="20" font-weight="800" fill="#F4F4F5" text-anchor="middle">2</text>
+      <text x="58" y="18" font-size="16" font-weight="700" fill="#F4F4F5">Click</text>
+      <text x="58" y="38" font-size="12.5" fill="#A1A1AA">a tool or expression</text>
+      <g transform="translate(58,58)"><rect width="190" height="46" rx="12" fill="#3B82F6"/><rect x="1" y="1" width="188" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.12"/><text x="95" y="28" font-size="13" font-weight="700" fill="#F4F4F5" text-anchor="middle">Gravity Bounce</text></g>
+    </g>
+    <path d="M615 84 H645 M637 76 L645 84 L637 92" stroke="#4A4A53" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(660,30)">
+      <circle cx="22" cy="22" r="22" fill="#3B82F6"/><text x="22" y="29" font-size="20" font-weight="800" fill="#F4F4F5" text-anchor="middle">3</text>
+      <text x="58" y="18" font-size="16" font-weight="700" fill="#F4F4F5">Fine-tune</text>
+      <text x="58" y="38" font-size="12.5" fill="#A1A1AA">with sliders</text>
+      <g transform="translate(58,64)"><rect width="150" height="4" rx="2" fill="#323238"/><rect width="90" height="4" rx="2" fill="#3B82F6"/><circle cx="90" cy="2" r="7" fill="#F4F4F5"/><rect y="26" width="150" height="4" rx="2" fill="#323238"/><rect y="26" width="55" height="4" rx="2" fill="#8B5CF6"/><circle cx="55" cy="28" r="7" fill="#F4F4F5"/></g>
+    </g>
+  </g>
+</svg>
