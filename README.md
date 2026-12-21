@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://o1005954-alt.github.io/MotionCraft/"><b>Try the live demo</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#installation">Install</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -24,6 +25,8 @@
   <img src="assets/feature-anchor.svg" alt="Anchor grid: nine points, the layer stays put" width="32%">
   <img src="assets/feature-library.svg" alt="Library: 147 searchable tools and expressions" width="32%">
 </p>
+
+<p align="center"><a href="https://o1005954-alt.github.io/MotionCraft/"><img alt="Try the interactive demo in your browser" src="https://img.shields.io/badge/%E2%96%B6%20Try%20the%20interactive%20demo-in%20your%20browser-3B82F6?style=for-the-badge&labelColor=8B5CF6"></a></p>
 
 <p align="center"><img src="assets/how-it-works.svg" alt="How it works: 1 select layers or keyframes, 2 click a tool or expression, 3 fine-tune with sliders" width="100%"></p>
 
