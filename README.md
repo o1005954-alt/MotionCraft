@@ -17,6 +17,14 @@
   <a href="https://github.com/o1005954-alt/MotionCraft/issues/new/choose">Report a bug</a>
 </p>
 
+<p align="center"><img src="assets/stats.svg" alt="147 tools and expressions, 11 categories, 1 .jsx file, 0 dependencies" width="100%"></p>
+
+<p align="center">
+  <img src="assets/feature-easing.svg" alt="Easing: drag the curve or pick a preset" width="32%">
+  <img src="assets/feature-anchor.svg" alt="Anchor grid: nine points, the layer stays put" width="32%">
+  <img src="assets/feature-library.svg" alt="Library: 147 searchable tools and expressions" width="32%">
+</p>
+
 # MotionCraft
 
 **An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
@@ -90,6 +98,243 @@ Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tab
 - **run** items are one-off actions that can be undone.
 - MotionCraft never overwrites an expression you wrote yourself.
 
+### Full catalog
+
+<details>
+<summary><b>Motion</b> (16)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Smooth Wiggle** | fx | Soft, layered random drift |
+| **Wiggle X Only** | fx | Random motion on the horizontal axis |
+| **Wiggle Y Only** | fx | Random motion on the vertical axis |
+| **Seamless Wiggle** | fx | Wiggle that loops perfectly |
+| **Stepped Wiggle** | fx | Choppy, stop-motion wiggle |
+| **Jitter** | fx | New random offset every frame |
+| **Impact Shake** | fx | Hard shake that settles down |
+| **Orbit** | fx | Circles around its position |
+| **Hover** | fx | Gentle up-and-down float |
+| **Drift** | fx | Moves at a constant speed |
+| **Spiral Out** | fx | Orbit with a growing radius |
+| **Figure Eight** | fx | Loops along a figure-8 path |
+| **Gravity Bounce** | fx | Drops in and bounces to rest |
+| **Slide In** | fx | Glides in from the left at the layer start |
+| **Sine Wave X** | fx | Swings smoothly left and right |
+| **Noise Drift** | fx | Smooth, organic wandering |
+
+</details>
+
+<details>
+<summary><b>Rot/Scale</b> (13)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Sway** | fx | Rocks back and forth |
+| **Pendulum** | fx | Swing that slowly comes to rest |
+| **Spin** | fx | Rotates continuously |
+| **Pulse** | fx | Breathes bigger and smaller |
+| **Heartbeat** | fx | Double thump on a beat |
+| **Elastic Pop In** | fx | Scales up from zero with a wobble |
+| **Squash & Stretch** | fx | Stretches with movement speed |
+| **Uniform Scale** | fx | Locks every axis to X scale |
+| **Counter Scale** | fx | Cancels out the parent's scale |
+| **Counter Rotate** | fx | Stays upright inside a rotating parent |
+| **Jelly** | fx | Squishy wobble on X and Y |
+| **Wind Sway** | fx | Gusty, uneven rocking |
+| **Spin In** | fx | Spins into place at the layer start |
+
+</details>
+
+<details>
+<summary><b>Time</b> (15)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Loop In** | fx | Repeats the keys before the first one |
+| **Loop Offset** | fx | Repeats and keeps building on itself |
+| **Continue Motion** | fx | Keeps going at the last speed |
+| **Loop In & Out** | fx | Cycles before and after the keys |
+| **Loop Last Keys** | fx | Cycles only the last N keyframes |
+| **Delay** | fx | Plays the animation later |
+| **Cascade by Index** | fx | Each layer starts a bit later |
+| **Speed** | fx | Plays the animation faster or slower |
+| **Hold Frames** | fx | Steps the animation at a low frame rate |
+| **Reverse Time** | fx | Plays the animation backwards |
+| **Random Delay** | fx | Random start offset per layer |
+| **Freeze Frame** | fx | Holds the value from one frame |
+| **Ping-Pong Loop** | fx | Plays the keys forward then backward |
+| **Stutter** | fx | Repeats short chunks of the animation |
+| **Loop Range** | fx | Loops between two times you choose |
+
+</details>
+
+<details>
+<summary><b>Link</b> (12)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Look at Center** | fx | Points toward the comp center |
+| **Look at Layer Above** | fx | Points toward the layer above |
+| **Auto Orient** | fx | Faces the direction it moves |
+| **Follow Layer Above** | fx | Trails the layer above |
+| **Copy Layer Above** | fx | Same transform value as the layer above |
+| **Mirror Layer Above** | fx | Mirrors the layer above left to right |
+| **Snap to Grid** | fx | Rounds the position to a grid |
+| **Keep in Frame** | fx | Never leaves the comp edges |
+| **Lock to Center** | fx | Pinned to the comp center |
+| **Orbit Layer Above** | fx | Circles around the layer above |
+| **Lag Behind Layer Above** | fx | Follows the layer above with a soft lag |
+| **Scale by Distance** | fx | Smaller toward the edges of the frame |
+
+</details>
+
+<details>
+<summary><b>Color</b> (11)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Blink** | fx | Switches on and off |
+| **Auto Fade** | fx | Fades in and out at the layer ends |
+| **Flicker** | fx | Random brightness flicker |
+| **Breathe** | fx | Slow fade up and down |
+| **Random Strobe** | fx | Randomly on or off |
+| **Distance Fade** | fx | Fades out away from the center |
+| **Hue Cycle** | fx | Rotates through the color wheel (select a color property) |
+| **Random Color** | fx | Different color per layer (select a color property) |
+| **Fade In by Index** | fx | Each layer fades in a little later |
+| **Beat Flash** | fx | Bright on each beat, then dims |
+| **Opacity by Speed** | fx | More visible the faster it moves |
+
+</details>
+
+<details>
+<summary><b>Text</b> (13)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Number Counter** | fx | Shows a slider value as text |
+| **Number with Commas** | fx | 1234567 becomes 1,234,567 |
+| **Timecode** | fx | Shows the current timecode |
+| **Countdown** | fx | Counts down as m:ss |
+| **Typewriter** | fx | Types the text out with a cursor |
+| **Decode** | fx | Scrambled letters resolve into the text |
+| **Uppercase** | fx | Shows the text in capitals |
+| **Word by Word** | fx | Reveals one word at a time |
+| **Frame Number** | fx | Shows the current frame |
+| **Random Number** | fx | A new random number at a set rate |
+| **Today's Date** | fx | Shows the current date (YYYY-MM-DD) |
+| **Clock** | fx | Comp time as HH:MM:SS |
+| **Title Case** | fx | Capitalizes Every Word |
+
+</details>
+
+<details>
+<summary><b>Utility</b> (8)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Smooth** | fx | Smooths out jittery animation |
+| **Clamp Value** | fx | Keeps the value between Min and Max |
+| **Multiply** | fx | Scales the value by a percentage |
+| **Offset** | fx | Adds the same amount to every axis |
+| **Round Values** | fx | Rounds to whole numbers |
+| **Invert Opacity** | fx | 100% becomes 0% and back |
+| **Random Offset** | fx | Fixed random offset per layer |
+| **Index Step X** | fx | Offsets each layer by its index |
+
+</details>
+
+<details>
+<summary><b>Align</b> (8)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Align Left** | run | Left edges to the comp (Shift: to the selection) |
+| **Align Center** | run | Horizontal centers to the comp (Shift: selection) |
+| **Align Right** | run | Right edges to the comp (Shift: to the selection) |
+| **Align Top** | run | Top edges to the comp (Shift: to the selection) |
+| **Align Middle** | run | Vertical centers to the comp (Shift: selection) |
+| **Align Bottom** | run | Bottom edges to the comp (Shift: to the selection) |
+| **Fit to Comp** | run | Scales down or up to fit inside and centers |
+| **Fill Comp** | run | Scales to cover the whole frame and centers |
+
+</details>
+
+<details>
+<summary><b>Arrange</b> (12)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Grid** | run | Lays out the selected layers in a centered grid |
+| **Circle** | run | Places the selected layers around a circle |
+| **Line Up** | run | Spaces layers evenly across the middle |
+| **Stack** | run | Spaces layers evenly down the middle |
+| **Random Rotation** | run | Rotates each layer randomly, up to 30 degrees (Shift: 180) |
+| **Random Scale** | run | Scales each layer randomly between 60 and 140% |
+| **Match Size** | run | Scales layers to the width of the top selected layer |
+| **Mirror Position** | run | Flips layers to the other side of the comp |
+| **Spiral** | run | Arranges layers in a sunflower spiral |
+| **Wave** | run | Arranges layers along a sine wave |
+| **Rotate Evenly** | run | Spreads rotations evenly around 360 degrees |
+| **Jitter Positions** | run | Nudges layers randomly by up to 20px (Shift: 80px) |
+
+</details>
+
+<details>
+<summary><b>Layers</b> (20)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Sequence** | run | Plays layers one after another (Shift: overlap) |
+| **Shuffle** | run | Random order, stagger frames apart |
+| **Rename** | run | Numbers layers from the first name (Name 01...) |
+| **Split at Playhead** | run | Cuts layers in two at the current time |
+| **Background Solid** | run | Adds a dark solid at the bottom |
+| **Adjustment Layer** | run | Adds one above the selection |
+| **Scatter** | run | Random positions across the comp |
+| **Reverse Layer Order** | run | Flips the stacking order of the selected layers |
+| **Parent Chain** | run | Parents each selected layer to the one above it |
+| **Parent to Layer Above** | run | Parents each layer to whatever is right above it |
+| **Extend to Comp** | run | Makes layers last the whole comp |
+| **Cut Start at Playhead** | run | Moves the layer start to the current time |
+| **Cut End at Playhead** | run | Moves the layer end to the current time |
+| **Random Labels** | run | Gives each layer a random label color |
+| **Lock / Unlock** | run | Locks the selection, or unlocks it if all are locked |
+| **Duplicate with Offset** | run | 4 copies, each later by the stagger frames and offset 20px |
+| **Select by Label** | run | Selects every layer with the same label color |
+| **Select Children** | run | Adds layers parented to the selection |
+| **Reset Transform** | run | Scale 100%, rotation 0, opacity 100% (unanimated only) |
+| **Motion Blur On/Off** | run | Toggles motion blur on the selected layers |
+
+</details>
+
+<details>
+<summary><b>Keys</b> (19)</summary>
+
+| Item | Type | What it does |
+|---|---|---|
+| **Bake Expressions** | run | Turns expressions into keyframes |
+| **Clear Expressions** | run | Removes expressions from the selection |
+| **Expressions On/Off** | run | Switches selected expressions on or off |
+| **Keys to Playhead** | run | Moves selected keys to start at the current time |
+| **Hold Keys** | run | Toggles hold on the selected keys |
+| **Ease All Keys** | run | Applies the current curve to every key on the selection |
+| **Select All Keys** | run | Selects every keyframe on the selected properties or layers |
+| **Nudge Keys Back** | run | Moves selected keys 1 frame earlier (Shift: 5) |
+| **Nudge Keys Forward** | run | Moves selected keys 1 frame later (Shift: 5) |
+| **Stretch Keys x2** | run | Doubles the time between selected keys |
+| **Compress Keys x0.5** | run | Halves the time between selected keys |
+| **Spread Keys Evenly** | run | Spaces 3+ selected keys evenly in time |
+| **Ping-Pong Keys** | run | Adds a mirrored copy after the selected keys |
+| **Key at Playhead** | run | Adds a keyframe on the selected properties |
+| **Clean Keys** | run | Removes keys that don't change anything |
+| **Check Expressions** | run | Finds expressions with errors and selects their layers |
+| **Snap Keys to Frames** | run | Moves selected keys onto whole frames |
+| **Randomize Key Timing** | run | Shifts each selected key by up to 2 frames (Shift: 5) |
+| **Delete Keys After Playhead** | run | Removes keys later than the current time |
+
+</details>
+
 ### Interface
 - Docks in an EffectCraft panel or opens as a floating window
 - Fills the space it's given, scrolls with the mouse wheel, and has collapsible sections
@@ -144,3 +389,11 @@ Bug reports and ideas are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Wh
 See [LICENSE](LICENSE).
 
 MotionCraft is an independent project and isn't affiliated with EffectCraft.
+
+---
+
+<p align="center">
+  <img src="assets/logo.svg" alt="MotionCraft logo" width="56"><br>
+  <b>MotionCraft</b> · every animation tool you reach for, one click away<br>
+  <sub>An unofficial community toolkit for <a href="https://github.com/storytold/effectcraft">EffectCraft</a> · <a href="LICENSE">MIT license</a> · <a href="CHANGELOG.md">Changelog</a></sub>
+</p>

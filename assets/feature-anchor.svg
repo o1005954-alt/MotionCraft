@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Anchor grid: nine points, the layer stays put">
+  <defs><radialGradient id="glow" cx="0.5" cy="0" r="0.9"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.2"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient></defs>
+  <rect x="1" y="1" width="398" height="258" rx="22" fill="#1B1B1F" stroke="#323238"/>
+  <rect x="1" y="1" width="398" height="258" rx="22" fill="url(#glow)"/>
+  <text x="26" y="44" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F4F5">Anchor grid</text>
+  <text x="26" y="68" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#A1A1AA">Nine points; the layer stays put</text>
+  <g transform="translate(26,92)">
+    <rect width="136" height="136" rx="18" fill="#222226"/>
+    <g stroke="#323238" stroke-width="1.5">
+      <line x1="22" y1="22" x2="114" y2="22"/><line x1="22" y1="68" x2="114" y2="68"/><line x1="22" y1="114" x2="114" y2="114"/>
+      <line x1="22" y1="22" x2="22" y2="114"/><line x1="68" y1="22" x2="68" y2="114"/><line x1="114" y1="22" x2="114" y2="114"/>
+    </g>
+    <g fill="#4A4A53">
+      <circle cx="22" cy="22" r="6"/><circle cx="68" cy="22" r="6"/><circle cx="22" cy="68" r="6"/><circle cx="68" cy="68" r="6"/>
+      <circle cx="114" cy="68" r="6"/><circle cx="22" cy="114" r="6"/><circle cx="68" cy="114" r="6"/><circle cx="114" cy="114" r="6"/>
+    </g>
+    <circle cx="68" cy="68" r="6.5" fill="#8B5CF6"/>
+    <circle cx="114" cy="22" r="13" fill="#3B82F6" fill-opacity="0.25"/><circle cx="114" cy="22" r="8" fill="#3B82F6"/>
+  </g>
+  <g transform="translate(196,104)">
+    <rect x="0" y="0" width="150" height="104" rx="12" fill="#3B82F6" fill-opacity="0.18" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6 5"/>
+    <g stroke="#F4F4F5" stroke-width="2"><circle cx="150" cy="0" r="9" fill="none"/><line x1="136" y1="0" x2="164" y2="0"/><line x1="150" y1="-14" x2="150" y2="14"/></g>
+    <text x="0" y="130" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#A1A1AA">Shift+Click: anchor only</text>
+  </g>
+</svg>
