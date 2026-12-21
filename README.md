@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://o1005954-alt.github.io/MotionCraft/"><b>Try the live demo</b></a> ·
+  <a href="https://o1005954-alt.github.io/MotionCraft/exam/"><b>Take the Easing Exam</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#installation">Install</a> ·
   <a href="#quick-start">Quick start</a> ·

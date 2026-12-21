@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easing Exam</title>
+<meta name="claude:search" content="The Easing Exam is a 15-question timed test about animation timing. You watch a ball move and name its easing curve, read curve graphs, and answer questions on easing terms, then get a grade, a certificate card and a full review. Dark neon arcade look, like a motion-design quiz, certification test or timing trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120e22;--panel:#1d1735;--line:#33295a;--ink:#f6f3ff;--mute:#a79fcf;--pink:#ff5ca8;--mint:#3ee6b0;--sun:#ffc23d;--sky:#55b8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,.f{font-family:Fredoka,system-ui,sans-serif}
+.btn{background:var(--pink);color:#1b0b16;font:700 18px Fredoka,sans-serif;padding:12px 28px;border-radius:999px;min-height:48px;box-shadow:0 8px 24px #ff5ca844}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-weight:700;font-size:40px;line-height:1.05;margin:0}
+.top h1 span{color:var(--pink)}
+.clock{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font:700 20px Fredoka,sans-serif}
+</style>
+<div class="wrap">
+<div class="top"><h1>Easing <span>Exam</span></h1><div class="clock" id="clock" aria-label="Time">0:00</div></div>
+
+<style>
+.intro{background:radial-gradient(ellipse at 80% 0,#3a2470,var(--panel) 60%);border:1px solid var(--line);border-radius:24px;padding:24px}
+.intro p{color:var(--mute);max-width:60ch}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 22px}
+.parts div{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:14px}
+.parts b{display:block;font:700 18px Fredoka,sans-serif}
+.parts span{color:var(--mute);font-size:14px}
+.rules{color:var(--mute);font-size:14px;margin:0 0 18px;padding-left:18px}
+</style>
+<section class="intro" id="intro">
+  <h2 style="margin:0;font-size:26px">Can you read timing at a glance?</h2>
+  <p>15 questions on easing, the thing that makes animation feel alive. Everyone gets the same questions, so you can compare scores with friends.</p>
+  <div class="parts">
+    <div><b>Part 1 · Watch</b><span>8 questions: a ball moves, name the curve</span></div>
+    <div><b>Part 2 · Read</b><span>4 questions: see a graph, predict the motion</span></div>
+    <div><b>Part 3 · Know</b><span>3 questions on easing terms</span></div>
+  </div>
+  <ul class="rules"><li>No hints: answers are revealed at the end.</li><li>You can change your answer until you press Next.</li><li>Pass mark: 70%. The clock is just for bragging rights.</li></ul>
+  <button class="btn" id="start">Start the exam</button>
+</section>
+
+<style>
+.bar{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--pink));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.q{font:600 22px/1.25 Fredoka,sans-serif;margin:4px 0 14px}
+.arena{position:relative;background:radial-gradient(ellipse at 50% 120%,#2a1f55,var(--panel) 70%);border:1px solid var(--line);border-radius:24px;height:clamp(170px,28vh,230px);overflow:hidden}
+.lane{position:absolute;left:7%;right:7%;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a2f6a 0 14px,transparent 14px 24px)}
+.post{position:absolute;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:2px;background:#4b3f86}
+.ball{position:absolute;left:0;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--pink) 40%,#c2186b);box-shadow:0 0 30px #ff5ca866;will-change:transform}
+.graph{display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:14px;color:var(--sky)}
+.graph svg{width:min(100%,420px);height:auto}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:700px){.picks.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pick{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:6px;justify-items:center;align-content:center;min-height:64px;text-align:center}
+.pick svg{width:100%;max-width:150px;height:70px}
+.pick span{font:600 15px Fredoka,sans-serif}
+.pick:hover{border-color:#5a4c96}
+.pick[aria-pressed=true]{border-color:var(--sun);background:#3a2f1a}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+</style>
+<section id="exam" hidden>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="part"></span><span id="count"></span></div>
+  <div class="q" id="qtext"></div>
+  <div id="stage"></div>
+  <div class="picks" id="picks"></div>
+  <div class="nav"><button class="btn" id="next" disabled>Next</button></div>
+</section>
+
+<style>
+.cert{position:relative;background:linear-gradient(135deg,#2a1d52,#1d1735 55%,#3a1636);border:2px solid #4b3f86;border-radius:26px;padding:26px;text-align:center;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:10px;border:1px dashed #4b3f86;border-radius:18px;pointer-events:none}
+.cert small{color:var(--mute);letter-spacing:.04em}
+.grade{font:700 92px/1 Fredoka,sans-serif;margin:8px 0;background:linear-gradient(135deg,var(--sun),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert .who{font:600 24px Fredoka,sans-serif;min-height:32px}
+.cert .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cert .stats span{background:#0004;border-radius:999px;padding:4px 14px;font-size:14px}
+.pass{color:var(--mint)}.fail{color:var(--sun)}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:18px 0}
+.share input{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;font-size:16px;width:min(100%,260px)}
+.copied{color:var(--mint);font-size:14px;min-height:20px;text-align:center}
+.review{display:grid;gap:8px;margin-top:22px}
+.review h2{font-size:22px;margin:0 0 4px}
+.rv{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rv .m{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.rv.ok .m{background:#173a33;color:var(--mint)}.rv.no .m{background:#3a1730;color:var(--pink)}
+.rv b{display:block}.rv p{margin:2px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section id="result" hidden>
+  <div class="cert" id="cert">
+    <small>EASING EXAM · CERTIFICATE OF TIMING</small>
+    <div class="who" id="who">Anonymous animator</div>
+    <div class="grade" id="grade">A</div>
+    <div class="f" id="verdict" style="font-size:20px"></div>
+    <div class="stats"><span id="sScore"></span><span id="sTime"></span><span id="sDate"></span></div>
+  </div>
+  <div class="share">
+    <input id="name" maxlength="32" placeholder="Your name for the certificate" aria-label="Your name for the certificate" autocomplete="nickname">
+    <button class="btn" id="copy">Copy result</button>
+    <button class="btn ghost" id="retake">Retake</button>
+  </div>
+  <div class="copied" id="copied" role="status"></div>
+  <div class="review" id="review"></div>
+</section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SHARE_URL = "https://o1005954-alt.github.io/MotionCraft/exam/";
+const bounceOut = x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
+const cb = (a, b, c, d) => x => { const B = (p, q, t) => { const u = 1 - t; return 3 * u * u * t * p + 3 * u * t * t * q + t * t * t; }; let lo = 0, hi = 1, t = x; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; B(a, c, t) < x ? lo = t : hi = t; } return B(b, d, t); };
+const CV = {
+  "Linear": x => x, "Ease In-Out": cb(.42, 0, .58, 1), "Ease In": cb(.55, 0, 1, .45), "Ease Out": cb(0, .55, .45, 1),
+  "Expo": cb(.87, 0, .13, 1), "Overshoot": cb(.34, 1.56, .64, 1), "Bounce": bounceOut,
+  "Elastic": x => x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI) / 3) + 1,
+  "Steps": x => Math.min(1, Math.floor(x * 5) / 4), "Anticipate": cb(.6, -.4, .7, 1)
+};
+const WHY = {
+  "Linear": "Same speed the whole way, with no easing at either end.",
+  "Ease In-Out": "Gentle start and gentle stop, with the fastest part in the middle.",
+  "Ease In": "Starts slowly and leaves fast: good for exits and falling.",
+  "Ease Out": "Arrives fast and settles slowly: good for things entering.",
+  "Expo": "Very slow at both ends with a sudden dash in the middle. Sharper than Ease In-Out.",
+  "Overshoot": "Goes past the target once, then comes back to rest.",
+  "Bounce": "Hits the end and rebounds a few times, each smaller, like a dropped ball.",
+  "Elastic": "Springs past the end and wobbles back and forth before resting.",
+  "Steps": "Jumps between fixed positions with no in-between motion.",
+  "Anticipate": "Pulls back a little first, then moves forward."
+};
+// Fixed exam: the same 15 questions, in the same order, for everyone.
+const Q = [
+  { p: 1, a: "Ease Out", o: ["Linear", "Ease Out", "Ease In", "Steps"] },
+  { p: 1, a: "Linear", o: ["Ease In-Out", "Expo", "Linear", "Bounce"] },
+  { p: 1, a: "Ease In", o: ["Ease Out", "Overshoot", "Linear", "Ease In"] },
+  { p: 1, a: "Overshoot", o: ["Elastic", "Overshoot", "Ease Out", "Anticipate"] },
+  { p: 1, a: "Expo", o: ["Ease In-Out", "Linear", "Expo", "Ease In"] },
+  { p: 1, a: "Bounce", o: ["Elastic", "Steps", "Overshoot", "Bounce"] },
+  { p: 1, a: "Anticipate", o: ["Anticipate", "Ease In", "Overshoot", "Linear"] },
+  { p: 1, a: "Elastic", o: ["Bounce", "Overshoot", "Elastic", "Expo"] },
+  { p: 2, g: "Steps", t: "What does this motion look like?", a: "It jumps between positions with no in-between motion", o: ["It speeds up smoothly the whole way", "It jumps between positions with no in-between motion", "It bounces when it reaches the end", "It moves at one steady speed"] },
+  { p: 2, g: "Ease In", t: "What does this motion look like?", a: "It starts slowly and ends fast", o: ["It starts fast and ends slowly", "It starts slowly and ends fast", "It moves at one steady speed", "It goes past the end and comes back"] },
+  { p: 2, g: "Overshoot", t: "What does this motion look like?", a: "It goes past the end, then comes back to rest", o: ["It stops short of the end", "It goes past the end, then comes back to rest", "It moves backwards first", "It jumps in steps"] },
+  { p: 2, g: "Anticipate", t: "What does this motion look like?", a: "It pulls back a little before moving forward", o: ["It pulls back a little before moving forward", "It wobbles at the end", "It moves at one steady speed", "It slows down to a gentle stop"] },
+  { p: 3, t: "Something is sliding onto the screen and should land gently. Which easing fits best?", a: "Ease Out", o: ["Ease In", "Ease Out", "Linear", "Steps"], why: "Ease Out arrives fast and slows down into place, so entrances feel natural. Ease In does the opposite and suits exits." },
+  { p: 3, t: "On a speed-over-time easing graph (like the ones above), what does a steeper part of the curve mean?", a: "The object is moving faster there", o: ["The object is moving slower there", "The object is moving faster there", "The object is getting bigger", "The object is fading out"], why: "The curve shows progress over time. The steeper it climbs, the more distance is covered per frame, so the motion is faster." },
+  { p: 3, t: "In keyframe easing, raising a keyframe's incoming influence (Ease In %) makes the arrival at that key…", a: "More gradual, with a longer slow-down", o: ["Faster and more abrupt", "More gradual, with a longer slow-down", "Delayed by exactly one frame", "Linear"], why: "Influence sets how far back the slow approach reaches. More influence spreads the slow-down over more of the time before the key." }
+];
+const PARTS = { 1: "Part 1 · Watch: which curve moves the ball?", 2: "Part 2 · Read: predict the motion", 3: "Part 3 · Know: easing terms" };
+const E = { i: 0, pick: null, ans: [], t0: 0, running: false, end: 0, raf: 0 };
+
+function curveSvg(f, w = 150, h = 80, sw = 3) {
+  const ys = []; for (let i = 0; i <= 50; i++) ys.push(f(i / 50));
+  const lo = Math.min(-.15, ...ys), hi = Math.max(1.15, ...ys), Y = v => (h - 8 - (v - lo) / (hi - lo) * (h - 16)).toFixed(1);
+  const d = ys.map((y, i) => (i ? "L" : "M") + (8 + i / 50 * (w - 16)).toFixed(1) + " " + Y(y)).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="8" y1="${Y(0)}" x2="${w - 8}" y2="${Y(0)}" stroke="#33295a"/><line x1="8" y1="${Y(1)}" x2="${w - 8}" y2="${Y(1)}" stroke="#33295a" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+function show(id) { for (const s of ["intro", "exam", "result"]) $(s).hidden = s !== id; scrollTo({ top: 0 }); }
+function start() { E.i = 0; E.ans = []; E.t0 = performance.now(); E.running = true; show("exam"); render(); }
+function render() {
+  const q = Q[E.i]; E.pick = null; E.qStart = performance.now();
+  $("prog").style.width = (E.i / Q.length * 100) + "%";
+  $("part").textContent = PARTS[q.p]; $("count").textContent = `Question ${E.i + 1} of ${Q.length}`;
+  $("qtext").textContent = q.p === 1 ? "Watch the ball. Which curve is moving it?" : q.t;
+  $("stage").innerHTML = q.p === 1 ? `<div class="arena" id="arena"><div class="lane"></div><div class="post" style="left:7%"></div><div class="post" style="right:7%"></div><div class="ball" id="ball"></div></div>`
+    : q.p === 2 ? `<div class="graph" aria-label="An easing curve graph">${curveSvg(CV[q.g], 420, 200, 4)}</div>` : "";
+  const thumbs = q.p === 1;
+  $("picks").className = "picks" + (thumbs ? " thumbs" : "");
+  $("picks").innerHTML = q.o.map((o, i) => `<button class="pick" data-i="${i}" aria-pressed="false" style="${thumbs ? "color:" + ["#55b8ff", "#3ee6b0", "#ffc23d", "#ff5ca8"][i] : ""}">${thumbs ? curveSvg(CV[o]) : ""}<span>${esc(o)}</span></button>`).join("");
+  $("next").disabled = true; $("next").textContent = E.i === Q.length - 1 ? "Finish" : "Next";
+}
+$("picks").addEventListener("click", e => {
+  const b = e.target.closest(".pick"); if (!b) return;
+  E.pick = +b.dataset.i; $("picks").querySelectorAll(".pick").forEach(x => x.setAttribute("aria-pressed", x === b)); $("next").disabled = false;
+});
+$("next").addEventListener("click", () => {
+  if (E.pick === null) return;
+  E.ans.push(Q[E.i].o[E.pick]); E.i++;
+  if (E.i < Q.length) render(); else finish();
+});
+function grade(p) { return p >= .93 ? "A+" : p >= .85 ? "A" : p >= .75 ? "B" : p >= .65 ? "C" : p >= .5 ? "D" : "F"; }
+function finish() {
+  E.running = false; E.end = (performance.now() - E.t0) / 1000;
+  const right = Q.filter((q, i) => E.ans[i] === q.a).length, pct = right / Q.length;
+  E.result = { right, pct, g: grade(pct) };
+  $("grade").textContent = E.result.g;
+  $("verdict").innerHTML = pct >= .7 ? `<span class="pass">Passed. Your timing eye is sharp.</span>` : `<span class="fail">Not quite. Retake it, you'll get there.</span>`;
+  $("sScore").textContent = `${right}/${Q.length} correct (${Math.round(pct * 100)}%)`;
+  $("sTime").textContent = "Time " + fmt(E.end);
+  $("sDate").textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  $("review").innerHTML = `<h2>Review</h2>` + Q.map((q, i) => {
+    const ok = E.ans[i] === q.a, why = q.why || WHY[q.p === 2 ? q.g : q.a];
+    return `<div class="rv ${ok ? "ok" : "no"}"><span class="m">${ok ? "✓" : "✗"}</span><div><b>${i + 1}. ${esc(q.p === 1 ? "Watch: the answer was " + q.a : q.t)}</b><p>${ok ? "" : "You said “" + esc(E.ans[i]) + "”. "}${q.p === 1 ? "" : "Answer: " + esc(q.a) + ". "}${esc(why)}</p></div></div>`;
+  }).join("");
+  $("copied").textContent = ""; show("result");
+}
+function shareText() {
+  const n = $("name").value.trim();
+  return `🎯 ${n ? n + " scored" : "I scored"} ${E.result.right}/${Q.length} (${Math.round(E.result.pct * 100)}%, grade ${E.result.g}) on the Easing Exam in ${fmt(E.end)}. Can you beat it? ${SHARE_URL}`;
+}
+$("name").addEventListener("input", () => { $("who").textContent = $("name").value.trim() || "Anonymous animator"; });
+$("copy").addEventListener("click", async () => {
+  const t = shareText();
+  try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied! Paste it into the community chat."; }
+  catch (e) { $("copied").textContent = t; }
+});
+$("retake").addEventListener("click", start);
+$("start").addEventListener("click", start);
+
+function frame(now) {
+  if (E.running) $("clock").textContent = fmt((now - E.t0) / 1000);
+  const q = Q[E.i], ball = $("ball");
+  if (E.running && q && q.p === 1 && ball) {
+    const A = $("arena"), W = A.clientWidth, x0 = W * .07, x1 = W * .93;
+    const u = ((now - E.qStart) / 1000) % 2.1, k = Math.min(1, Math.max(0, (u - .25) / 1.4));
+    ball.style.transform = `translateX(${x0 + (x1 - x0) * CV[q.a](k)}px)`;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
