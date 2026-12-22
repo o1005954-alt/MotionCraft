@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Library: 147 tools and expressions, searchable">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Library: 150 tools and expressions, searchable">
   <defs><radialGradient id="glow" cx="0.9" cy="0" r="0.9"><stop offset="0" stop-color="#3B82F6" stop-opacity="0.2"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient></defs>
   <rect x="1" y="1" width="398" height="258" rx="22" fill="#1B1B1F" stroke="#323238"/>
   <rect x="1" y="1" width="398" height="258" rx="22" fill="url(#glow)"/>
   <text x="26" y="44" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F4F5">Library</text>
-  <text x="26" y="68" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#A1A1AA">147 tools &amp; expressions, searchable</text>
+  <text x="26" y="68" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#A1A1AA">150 tools &amp; expressions, searchable</text>
   <g transform="translate(26,84)" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
     <rect width="348" height="30" rx="15" fill="#222226" stroke="#323238"/>
     <circle cx="20" cy="14" r="5.5" fill="none" stroke="#A1A1AA" stroke-width="1.6"/><line x1="24" y1="18" x2="29" y2="23" stroke="#A1A1AA" stroke-width="1.6"/>

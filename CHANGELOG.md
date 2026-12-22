@@ -2,6 +2,11 @@
 
 All notable changes to MotionCraft. Downloads are on the [Releases](https://github.com/o1005954-alt/MotionCraft/releases) page.
 
+## v4.5
+- **Color & Poses** section: a full colour picker (12 hues x 5 shades plus greys), a hex field and Random colours
+- **Pose A / B / C:** save and reapply the selected layers' transforms; animated properties get a keyframe
+- New Keys tools: **Marker at Playhead**, **Markers from Keys**, **Clear Markers** (150 Library items)
+
 ## v4.3
 - **Custom ease presets:** save the current curve with the new **Save** cell; Shift+Click a saved preset to delete it
 - **Mine** Library tab: save expressions from your own layers and apply them anywhere

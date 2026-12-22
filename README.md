@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/o1005954-alt/MotionCraft/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6&label=release"></a>
   <a href="https://github.com/o1005954-alt/MotionCraft/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/o1005954-alt/MotionCraft/total?style=flat-square&labelColor=161618&color=3B82F6"></a>
-  <img alt="147 tools and expressions" src="https://img.shields.io/badge/library-147_tools-8B5CF6?style=flat-square&labelColor=161618">
+  <img alt="150 tools and expressions" src="https://img.shields.io/badge/library-150_tools-8B5CF6?style=flat-square&labelColor=161618">
   <a href="https://github.com/storytold/effectcraft"><img alt="For EffectCraft" src="https://img.shields.io/badge/for-EffectCraft-8B5CF6?style=flat-square&labelColor=161618"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/o1005954-alt/MotionCraft?style=flat-square&labelColor=161618&color=3B82F6"></a>
 </p>
@@ -18,12 +18,12 @@
   <a href="https://github.com/o1005954-alt/MotionCraft/issues/new/choose">Report a bug</a>
 </p>
 
-<p align="center"><img src="assets/stats.svg" alt="147 tools and expressions, 11 categories, 1 .jsx file, 0 dependencies" width="100%"></p>
+<p align="center"><img src="assets/stats.svg" alt="150 tools and expressions, 11 categories, 1 .jsx file, 0 dependencies" width="100%"></p>
 
 <p align="center">
   <img src="assets/feature-easing.svg" alt="Easing: drag the curve or pick a preset" width="32%">
   <img src="assets/feature-anchor.svg" alt="Anchor grid: nine points, the layer stays put" width="32%">
-  <img src="assets/feature-library.svg" alt="Library: 147 searchable tools and expressions" width="32%">
+  <img src="assets/feature-library.svg" alt="Library: 150 searchable tools and expressions" width="32%">
 </p>
 
 <p align="center"><img src="assets/how-it-works.svg" alt="How it works: 1 select layers or keyframes, 2 click a tool or expression, 3 fine-tune with sliders" width="100%"></p>
@@ -32,7 +32,7 @@
 
 **An animation toolkit panel for [EffectCraft](https://github.com/storytold/effectcraft).**
 
-MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a searchable library of 147 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
+MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing, anchor points, layer tools and a searchable library of 150 expressions and tools one click away. It docks inside EffectCraft, has a custom dark interface, and reports everything in a status bar with no pop-up dialogs.
 
 ---
 
@@ -68,12 +68,18 @@ MotionCraft is a single-file ScriptUI panel (`MotionCraft.jsx`) that puts easing
 | **Precomp** | Precomposes the selection (Shift: leave attributes) |
 | **Unparent** | Removes parents without moving layers |
 
+### Color & Poses
+- **Colour picker:** 12 hues in 5 shades plus a row of greys. Click a square to recolour the selected layers: shape fills, text colour, or a Fill effect on solids and other layers
+- **Hex field:** type an exact colour such as `#FF8800`
+- **Random** gives each selected layer a different vivid colour
+- **Pose A / B / C:** save the selected layers' position, scale, rotation, opacity and anchor, then click to apply the pose again. Animated properties get a keyframe at the playhead, for quick pose-to-pose animation (Shift+Click saves over a slot)
+
 ### Expressions
 - **Excite**: inertial bounce after each keyframe, with Amplitude, Frequency and Decay sliders
 - **Loop**: loops keyframes as a repeating cycle (Shift: back and forth)
 - **Wiggle**: random wiggle with Freq and Amount sliders
 
-### Library (147 items)
+### Library (150 items)
 
 <p align="center"><img src="assets/categories.svg" alt="Library categories with item counts" width="100%"></p>
 
@@ -91,7 +97,7 @@ Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tab
 | Align | 8 tools | Align Left/Center/Right/Top/Middle/Bottom, Fit to Comp, Fill Comp |
 | Arrange | 12 tools | Grid, Circle, Spiral, Wave, Line Up, Stack, Match Size, Random Rotation |
 | Layers | 20 tools | Sequence, Parent Chain, Reverse Layer Order, Cut at Playhead, Duplicate with Offset |
-| Keys | 19 tools | Ease All Keys, Nudge, Stretch/Compress, Snap to Frames, Clean Keys, Bake Expressions |
+| Keys | 22 tools | Ease All Keys, Nudge, Stretch/Compress, Snap to Frames, Clean Keys, Bake Expressions |
 
 **Finding things**
 - **Find** box: searches names and descriptions across every category
@@ -317,7 +323,7 @@ Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tab
 </details>
 
 <details>
-<summary><b>Keys</b> (19)</summary>
+<summary><b>Keys</b> (22)</summary>
 
 | Item | Type | What it does |
 |---|---|---|
@@ -336,6 +342,9 @@ Eleven categories plus **Favorites**, **Recent** and **Mine**, switched with tab
 | **Ping-Pong Keys** | run | Adds a mirrored copy after the selected keys |
 | **Key at Playhead** | run | Adds a keyframe on the selected properties |
 | **Clean Keys** | run | Removes keys that don't change anything |
+| **Marker at Playhead** | run | Adds a marker on the selected layers (or the comp if none) |
+| **Markers from Keys** | run | Adds a layer marker at each selected keyframe |
+| **Clear Markers** | run | Removes all markers from the selected layers |
 | **Check Expressions** | run | Finds expressions with errors and selects their layers |
 | **Snap Keys to Frames** | run | Moves selected keys onto whole frames |
 | **Randomize Key Timing** | run | Shifts each selected key by up to 2 frames (Shift: 5) |

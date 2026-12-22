@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="147 tools and expressions, 11 categories, 1 file, 0 dependencies">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="150 tools and expressions, 11 categories, 1 file, 0 dependencies">
   <rect x="1" y="1" width="1198" height="118" rx="22" fill="#161618" stroke="#323238"/>
   <g font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">
-    <text x="150" y="62" font-size="40" font-weight="800" fill="#3B82F6">147</text><text x="150" y="90" font-size="15" fill="#A1A1AA">tools &amp; expressions</text>
+    <text x="150" y="62" font-size="40" font-weight="800" fill="#3B82F6">150</text><text x="150" y="90" font-size="15" fill="#A1A1AA">tools &amp; expressions</text>
     <text x="450" y="62" font-size="40" font-weight="800" fill="#8B5CF6">11</text><text x="450" y="90" font-size="15" fill="#A1A1AA">categories</text>
     <text x="750" y="62" font-size="40" font-weight="800" fill="#3B82F6">1</text><text x="750" y="90" font-size="15" fill="#A1A1AA">.jsx file</text>
     <text x="1050" y="62" font-size="40" font-weight="800" fill="#8B5CF6">0</text><text x="1050" y="90" font-size="15" fill="#A1A1AA">dependencies</text>
