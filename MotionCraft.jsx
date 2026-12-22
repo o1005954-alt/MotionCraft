@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- *  MotionCraft 4.3 - Animation toolkit panel for EffectCraft
+ *  MotionCraft 4.5 - Animation toolkit panel for EffectCraft
  *  https://github.com/storytold/effectcraft
  * =============================================================================
  *
@@ -48,7 +48,7 @@
     var EC_HOST = false;
     try { EC_HOST = (typeof __uiSnapshot === "function"); } catch (eHost) {}
     var SHIFT = false; // Shift state of the click being handled (read from the click event)
-    var VERSION = "4.3";
+    var VERSION = "4.5";
     var SETTINGS_SECTION = "MotionCraft_EffectCraft";
     var EXCITE_TAG = "// MotionCraft Excite";
     var OVERSHOOT_K = 3; // outgoing speed multiplier for the Overshoot preset
@@ -1992,6 +1992,182 @@
         status(plural(bad.length, "broken expression", "broken expressions") + " (layers selected): " + bad.slice(0, 3).join(", ") + (bad.length > 3 ? "..." : ""), "err");
     }
 
+    // =========================================================================
+    //  v4.4: color palettes, poses, markers
+    // =========================================================================
+    // Colour picker: 12 hues x 5 shades, plus a row of greys (72 colours).
+    function hslRgb(h, sat, l) {
+        function f(n) {
+            var k = (n + h / 30) % 12, a = sat * Math.min(l, 1 - l);
+            return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+        }
+        return [Math.round(f(0) * 1000) / 1000, Math.round(f(8) * 1000) / 1000, Math.round(f(4) * 1000) / 1000];
+    }
+    function rgbHex(c) {
+        var out = "#";
+        for (var i = 0; i < 3; i++) { var v = Math.round(c[i] * 255).toString(16).toUpperCase(); out += (v.length < 2 ? "0" : "") + v; }
+        return out;
+    }
+    var SHADES = [0.82, 0.68, 0.54, 0.4, 0.26];
+    function spectrumColor(col, row) {
+        if (row === SHADES.length) { var g = 1 - col / 11; return [g, g, g]; }
+        return hslRgb(col * 30, 0.85, SHADES[row]);
+    }
+    function rgbOf(hexStr) { var h = hex(hexStr); return [h[0], h[1], h[2]]; }
+    function setAtTime(p, v, t) {
+        if (p.numKeys > 0) { p.setValueAtTime(t, v); } else { p.setValue(v); }
+    }
+    // Recolors one layer: shape fills, a text layer's fill, or a Fill effect on anything else.
+    function colorLayer(L, rgb, t) {
+        var done = 0;
+        try {
+            var tp = L.property("ADBE Text Properties");
+            if (tp) {
+                var doc = tp.property("ADBE Text Document"), td = doc.valueAtTime(t, true);
+                td.applyFill = true;
+                td.fillColor = rgb;
+                setAtTime(doc, td, t);
+                return 1;
+            }
+        } catch (eT) {}
+        try {
+            var contents = L.property("ADBE Root Vectors Group");
+            if (contents) {
+                walkProps(contents, function (p) {
+                    try { if (p.matchName === "ADBE Vector Fill Color") { setAtTime(p, rgb.concat([1]), t); done++; } } catch (e1) {}
+                });
+                if (done) { return done; }
+            }
+        } catch (eS) {}
+        try {
+            var fx = L.property("ADBE Effect Parade"), fill = null;
+            for (var i = 1; i <= fx.numProperties; i++) { if (fx.property(i).matchName === "ADBE Fill") { fill = fx.property(i); break; } }
+            if (!fill) { fill = fx.addProperty("ADBE Fill"); }
+            var col = null;
+            try { col = fill.property("ADBE Fill-0002"); } catch (e2) {}
+            if (!col) { try { col = fill.property("Color"); } catch (e3) {} }
+            if (col) { setAtTime(col, rgb.concat([1]), t); return 1; }
+        } catch (eF) {}
+        return 0;
+    }
+    function doColor(rgb) {
+        var comp = needComp(); if (!comp) { return; }
+        var layers = needLayers(comp, 1); if (!layers) { return; }
+        var n = 0, t = comp.time, label = rgbHex(rgb);
+        S.color = rgb; saveSetting("color", label); try { UI.hexIn.text = label; repaint(UI.colorBar); } catch (eC) {}
+        run("Color", function () { for (var i = 0; i < layers.length; i++) { if (colorLayer(layers[i], rgb, t)) { n++; } } });
+        status(n ? ("Colored " + plural(n, "layer", "layers") + " " + label) : "Couldn't recolor these layers", n ? "ok" : "warn");
+    }
+    function doRandomColors() {
+        var comp = needComp(); if (!comp) { return; }
+        var layers = needLayers(comp, 1); if (!layers) { return; }
+        var n = 0, t = comp.time;
+        run("Random Colors", function () {
+            for (var i = 0; i < layers.length; i++) {
+                if (colorLayer(layers[i], hslRgb(Math.random() * 360, 0.75 + Math.random() * 0.2, 0.45 + Math.random() * 0.2), t)) { n++; }
+            }
+        });
+        status("Gave " + plural(n, "layer", "layers") + " random colors", n ? "ok" : "warn");
+    }
+
+    // Poses: transform snapshots of the selected layers, kept for this session.
+    var POSES = [null, null, null];
+    var POSE_PROPS = ["anchorPoint", "scale", "rotation", "opacity"];
+    function readPose(L, t) {
+        var tr = L.transform, v = { name: L.name, index: L.index, pos: getPos(L, t), sep: false };
+        try { v.sep = tr.position.dimensionsSeparated; } catch (e) {}
+        for (var i = 0; i < POSE_PROPS.length; i++) { try { v[POSE_PROPS[i]] = tr[POSE_PROPS[i]].valueAtTime(t, true); } catch (e2) {} }
+        return v;
+    }
+    function writeVal(p, v, t, asKey) { if (asKey || p.numKeys > 0) { p.setValueAtTime(t, v); } else { p.setValue(v); } }
+    function writePose(L, v, t, asKey) {
+        var tr = L.transform;
+        if (v.sep) {
+            writeVal(tr.property("ADBE Position_0"), v.pos[0], t, asKey);
+            writeVal(tr.property("ADBE Position_1"), v.pos[1], t, asKey);
+            if (L.threeDLayer) { writeVal(tr.property("ADBE Position_2"), v.pos[2], t, asKey); }
+        } else {
+            var cur = tr.position.value, pv = (cur instanceof Array && cur.length > 2) ? v.pos : [v.pos[0], v.pos[1]];
+            writeVal(tr.position, pv, t, asKey);
+        }
+        for (var i = 0; i < POSE_PROPS.length; i++) {
+            if (v[POSE_PROPS[i]] === undefined) { continue; }
+            try { writeVal(tr[POSE_PROPS[i]], v[POSE_PROPS[i]], t, asKey); } catch (e) {}
+        }
+    }
+    function doPose(slot) {
+        var comp = needComp(); if (!comp) { return; }
+        var t = comp.time, label = "Pose " + "ABC".charAt(slot);
+        if (!POSES[slot] || shiftDown()) {
+            var layers = selLayers(comp);
+            if (!layers.length) { status("Select layers, then click " + label + " to save their pose", "warn"); return; }
+            var snap = [];
+            for (var i = 0; i < layers.length; i++) { snap.push(readPose(layers[i], t)); }
+            POSES[slot] = snap;
+            status(label + " saved from " + plural(snap.length, "layer", "layers") + ". Click it to apply, Shift+Click to save over it", "ok");
+            return;
+        }
+        var n = 0, missing = 0, saved = POSES[slot];
+        run(label, function () {
+            for (var j = 0; j < saved.length; j++) {
+                var v = saved[j], L = null;
+                try { var c = comp.layer(v.index); if (c && c.name === v.name) { L = c; } } catch (e) {}
+                if (!L) { for (var k = 1; k <= comp.numLayers; k++) { if (comp.layer(k).name === v.name) { L = comp.layer(k); break; } } }
+                if (!L || L.locked) { missing++; continue; }
+                writePose(L, v, t, false);
+                n++;
+            }
+        });
+        status(label + " applied to " + plural(n, "layer", "layers") + (missing ? " (" + missing + " not found)" : "") + ". Animated properties got a keyframe", n ? "ok" : "warn");
+    }
+
+    // Markers
+    function newMarker(text) {
+        if (typeof MarkerValue === "undefined") { return null; }
+        try { return new MarkerValue(text || ""); } catch (e) { return null; }
+    }
+    function markerProp(L) { try { return L.property("ADBE Marker"); } catch (e) { return null; } }
+    function doMarkerHere() {
+        var comp = needComp(); if (!comp) { return; }
+        var mv = newMarker(""); if (!mv) { status("Markers aren't available to scripts in this build", "warn"); return; }
+        var layers = unlockedSel(comp), n = 0;
+        run("Marker", function () {
+            if (layers.length) {
+                for (var i = 0; i < layers.length; i++) { var mp = markerProp(layers[i]); if (mp) { mp.setValueAtTime(comp.time, newMarker("")); n++; } }
+            } else {
+                try { comp.markerProperty.setValueAtTime(comp.time, mv); n = 1; } catch (e) {}
+            }
+        });
+        status(n ? (layers.length ? "Added a marker on " + plural(n, "layer", "layers") : "Added a comp marker") + " at the playhead" : "Couldn't add a marker here", n ? "ok" : "warn");
+    }
+    function doMarkersFromKeys() {
+        var comp = needComp(); if (!comp) { return; }
+        if (!newMarker("")) { status("Markers aren't available to scripts in this build", "warn"); return; }
+        var props = keyPropsOrWarn(comp, 1, "Select keyframes to mark"), n = 0;
+        if (!props.length) { return; }
+        run("Markers from Keys", function () {
+            for (var i = 0; i < props.length; i++) {
+                var L = layerOfProp(props[i]), mp = markerProp(L), sk = props[i].selectedKeys;
+                if (!mp || L.locked) { continue; }
+                for (var j = 0; j < sk.length; j++) { mp.setValueAtTime(props[i].keyTime(sk[j]), newMarker(props[i].name)); n++; }
+            }
+        });
+        status("Added " + plural(n, "marker", "markers") + " at the selected keys", n ? "ok" : "warn");
+    }
+    function doClearMarkers() {
+        var comp = needComp(); if (!comp) { return; }
+        var layers = needLayers(comp, 1); if (!layers) { return; }
+        var n = 0;
+        run("Clear Markers", function () {
+            for (var i = 0; i < layers.length; i++) {
+                var mp = markerProp(layers[i]);
+                if (!mp) { continue; }
+                for (var k = mp.numKeys; k >= 1; k--) { mp.removeKey(k); n++; }
+            }
+        });
+        status(n ? ("Removed " + plural(n, "marker", "markers")) : "No markers on the selected layers", n ? "ok" : "info");
+    }
+
     function doSnapKeys() {
         var comp = needComp(); if (!comp) { return; }
         var fd = comp.frameDuration;
@@ -2514,6 +2690,9 @@
         [TXT, "s.toLowerCase().replace(/(^|\\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });"]);
 
     // ---- v6 additions
+    T("keys", "Marker at Playhead", "Adds a marker on the selected layers (or the comp if none)", doMarkerHere);
+    T("keys", "Markers from Keys", "Adds a layer marker at each selected keyframe", doMarkersFromKeys);
+    T("keys", "Clear Markers", "Removes all markers from the selected layers", doClearMarkers);
     T("keys", "Check Expressions", "Finds expressions with errors and selects their layers", doCheckExpr);
 
     // ---- v5 additions: tools (12)
@@ -3542,6 +3721,70 @@
     };
 
     // ---- Expressions ----
+    // ---- Color & Poses ----
+    var secColor = section("COLOR & POSES", "colColor");
+    S.color = rgbOf(String(loadSetting("color", "#3B82F6")));
+    var SPEC_ROWS = SHADES.length + 1, CELL_H = 15;
+    // The spectrum is one control of plain squares (cheap to redraw in EffectCraft).
+    UI.spectrum = mkCtl(secColor, W, SPEC_ROWS * CELL_H + (SPEC_ROWS - 1) * 2, function (g, w) {
+        clear(g, w, 0);
+        var cw = (w - 11 * 2) / 12;
+        for (var r = 0; r < SPEC_ROWS; r++) {
+            for (var c = 0; c < 12; c++) {
+                g.newPath();
+                g.rectPath(q(c * (cw + 2)), q(r * (CELL_H + 2) + DY), q(cw), CELL_H);
+                g.fillPath(brush(g, spectrumColor(c, r)));
+            }
+        }
+    });
+    al(UI.spectrum, "fill", "top");
+    UI.spectrum.__action = function (e) {
+        if (!e) { return; }
+        var w = UI.spectrum.size[0], cw = (w - 22) / 12;
+        var c = Math.floor(e.clientX / (cw + 2)), r = Math.floor((e.clientY + (UI.spectrum.__cut || 0)) / (CELL_H + 2));
+        if (c < 0 || c > 11 || r < 0 || r >= SPEC_ROWS) { return; }
+        var rgb = spectrumColor(c, r);
+        remember("Color " + rgbHex(rgb), function () { doColor(rgb); });
+        doColor(rgb);
+    };
+    // Current colour chip, hex field (type a colour, press Enter) and Random.
+    var colorRow = row(secColor, 6);
+    UI.colorBar = mkStatic(colorRow, 30, 28, function (g, w, h) {
+        clear(g, w, h);
+        fillRR(g, 0, 0, w, h, 7, S.color);
+        strokeRR(g, 0, 0, w, h, 7, C.border, 1);
+    });
+    al(UI.colorBar, "left", "center");
+    UI.hexIn = colorRow.add("edittext", undefined, rgbHex(S.color));
+    UI.hexIn.preferredSize = [90, 26];
+    UI.hexIn.__ps = [90, 26];
+    al(UI.hexIn, "fill", "center");
+    UI.hexIn.onChange = function () {
+        var v = String(UI.hexIn.text || "").replace(/^\s+|\s+$/g, "");
+        if (!/^#?[0-9a-fA-F]{6}$/.test(v)) { status("Type a colour as #RRGGBB, for example #FF8800", "warn"); return; }
+        var rgb = rgbOf(v.charAt(0) === "#" ? v : "#" + v);
+        remember("Color " + rgbHex(rgb), function () { doColor(rgb); });
+        doColor(rgb);
+    };
+    UI.randomBtn = mkCtl(colorRow, 76, 28, function (g, w, h) {
+        clear(g, w, h);
+        faceAt(g, 0, 0, w, h, "tool");
+        txtC(g, "Random", C.text, w / 2, h / 2, F.small);
+    });
+    al(UI.randomBtn, "right", "center");
+    UI.randomBtn.__action = function () { remember("Random Colors", doRandomColors); doRandomColors(); };
+    UI.poses = mkGrid(secColor, {
+        cols: 3, rowH: 40, gap: 6,
+        count: function () { return 3; },
+        drawCell: function (g, x, y, w, h, i) {
+            var has = !!POSES[i];
+            faceAt(g, x, y, w, h, "tool", has);
+            txtC(g, "Pose " + "ABC".charAt(i), has ? C.text : C.muted, x + w / 2, y + 13, F.bold);
+            txtC(g, has ? plural(POSES[i].length, "layer", "layers") : "click to save", has ? C.accentHi : C.faint, x + w / 2, y + 28, F.tiny);
+        },
+        onPick: function (i) { doPose(i); repaint(UI.poses); }
+    });
+
     var secExcite = section("EXPRESSIONS", "colExcite");
     // Apply Excite + Remove as one control.
     var exBar = mkCtl(secExcite, W, 32, function (g, w, h) {
